@@ -1325,11 +1325,11 @@
     function delSavingById(id) { 
         const s = userData.savings.find(x => x.id === id);
         if (!s) return;
-        showModal({ icon: 'trash', iconType: 'danger', title: 'Hapus Transaksi?', description: `Hapus tabungan "${s.person}"?`, buttons: [{ text: 'Batal', class: 'secondary' }, { text: 'Hapus', class: 'danger', action: async () => { 
+        showModal({ icon: 'trash', iconType: 'danger', title: 'Hapus Tabungan?', description: `Hapus tabungan "${s.person}"?`, buttons: [{ text: 'Batal', class: 'secondary' }, { text: 'Hapus', class: 'danger', action: async () => { 
             userData.savings = userData.savings.filter(x => x.id !== id); 
             await saveData(); 
             render(); 
-            showToast('Transaksi dihapus.', 'success'); 
+            showToast('Tabungan dihapus.', 'success'); 
         }}]}); 
     }
   
@@ -1654,8 +1654,7 @@
                     detailsHtml = `<div style="font-size:12px; color:var(--text-muted); margin-top:4px;">${s.note} • ${s.date}</div>`; 
                 }
                 
-                // PERBAIKAN: Gunakan s.id, bukan index array, agar aman saat difilter
-                let deleteButton = !isTerm ? `<button class="btn-mini del" onclick="delSavingById('${s.id}')" style="margin:0">Hapus</button>` : '';
+                let deleteButton = `<button class="btn-mini del" onclick="delSavingById('${s.id}')" style="margin:0">Hapus</button>`;
                 
                 list.innerHTML += `<div class="item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;"><div style="display:flex; align-items:center; gap:12px;"><div class="item-icon icon-save">💰</div><div><span class="tab-type-badge ${badgeClass}">${badgeText}</span><div class="item-title">${s.person}</div><div class="item-sub">${isTerm ? `Mulai: ${s.startDate} • Jatuh Tempo: ${s.endDate}` : ''}</div></div></div>${deleteButton}</div>${detailsHtml}</div>`;
             });
