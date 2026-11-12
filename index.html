@@ -55,9 +55,9 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* ===== AUTH CONTAINER - 3D CIRCULAR ===== */
+        /* ===== AUTH CONTAINER - MODERN DESIGN ===== */
         .auth-container { 
-            min-height: 100vh; 
+            min-height: 90vh; 
             display: flex; 
             align-items: center; 
             justify-content: center; 
@@ -67,149 +67,318 @@
             z-index: 1000;
         }
 
-        .scene { 
+        .login-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 30px 25px 25px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             position: relative;
-            width: 420px;
-            min-height: auto;
-            background: var(--dark-purple);
-            border-radius: 50%;
-            padding: 60px 40px 50px;
             text-align: center;
-            transform-style: preserve-3d;
-            transform: rotateX(10deg);
-            box-shadow: 
-                0 30px 60px rgba(0, 0, 0, 0.4),
-                0 10px 20px rgba(0, 0, 0, 0.3),
-                inset 0 2px 10px rgba(255, 255, 255, 0.2),
-                inset 0 -2px 10px rgba(0, 0, 0, 0.3),
-                0 0 0 1px rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            animation: sphereFloat 6s ease-in-out infinite;
-            transition: transform 0.3s ease;
+            color: #1a1a2e;
         }
 
-        .scene:hover { transform: rotateX(0deg) scale(1.02); }
-
-        @keyframes sphereFloat {
-            0%, 100% { transform: rotateX(10deg) translateY(0); }
-            50% { transform: rotateX(10deg) translateY(-10px); }
-        }
-
-        .scene::before {
-            content: '';
-            position: absolute;
-            top: -2px; left: -2px; right: -2px; bottom: -2px;
-            background: linear-gradient(45deg, #667eea, #764ba2, #667eea);
+        .avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #4a90d9, #2563eb);
             border-radius: 50%;
-            z-index: -1;
-            filter: blur(20px);
-            opacity: 0.5;
+            margin: -65px auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+            border: 4px solid #fff;
         }
 
-        .scene::after {
-            content: '';
-            position: absolute;
-            top: 5%; left: 10%;
-            width: 80%; height: 35%;
-            background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 100%);
-            border-radius: 50%;
-            pointer-events: none;
+        .avatar svg {
+            width: 50px;
+            height: 50px;
+            fill: #fff;
         }
 
         .form-title { 
-            font-size: 26px; font-weight: 700; color: white; 
-            margin-bottom: 8px; text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-            position: relative; z-index: 1;
+            font-size: 22px; 
+            font-weight: 800; 
+            color: #1a1a2e;
+            margin-bottom: 5px;
         }
+        
         .form-subtitle { 
-            font-size: 13px; color: rgba(255,255,255,0.8); margin-bottom: 25px;
-            position: relative; z-index: 1;
+            font-size: 13px; 
+            color: #6b7280; 
+            margin-bottom: 20px;
         }
 
-        .form-toggle { 
-            display: flex; justify-content: center; gap: 0; margin-bottom: 25px; 
-            background: rgba(0,0,0,0.3); border-radius: 50px; padding: 5px; 
-            border: 1px solid rgba(255,255,255,0.1);
-            position: relative; z-index: 1;
+        .input-group { 
+            position: relative; 
+            margin-bottom: 12px; 
+            text-align: left; 
         }
-        .toggle-btn { 
-            flex: 1; padding: 10px 30px; background: transparent; border: none; 
-            font-size: 13px; font-weight: 700; cursor: pointer; 
-            color: rgba(255,255,255,0.6); transition: all 0.3s ease; border-radius: 50px;
+        
+        .input-group .icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            fill: #1a1a2e;
+            opacity: 0.6;
         }
-        .toggle-btn.active { 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
-            color: white; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        .input-group { position: relative; margin-bottom: 15px; text-align: left; z-index: 1; }
-        .input-group label { 
-            display: block; font-size: 11px; font-weight: 600; margin-bottom: 6px; 
-            color: rgba(255,255,255,0.9); margin-left: 4px;
-        }
+        
         .input-group input { 
-            width: 100%; padding: 12px 45px 12px 18px; 
-            border: 1px solid rgba(255,255,255,0.2); border-radius: 15px; 
-            font-size: 14px; background: rgba(0, 0, 0, 0.3); color: white; 
-            outline: none; transition: all 0.3s ease;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+            width: 100%; 
+            padding: 12px 45px 12px 45px; 
+            border: 2px solid #e5e7eb; 
+            border-radius: 12px; 
+            font-size: 15px; 
+            color: #374151; 
+            outline: none; 
+            transition: all 0.3s ease;
+            background: #f9fafb;
         }
+        
         .input-group input:focus { 
-            border-color: rgba(255,255,255,0.5); background: rgba(0, 0, 0, 0.4); 
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            border-color: #4a6cf7; 
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.15);
         }
-        .input-group input::placeholder { color: rgba(255,255,255,0.5); }
+        
+        .input-group input::placeholder { 
+            color: #9ca3af; 
+        }
+        
         .toggle-password { 
-            position: absolute; right: 14px; top: 50%; transform: translateY(-50%); 
-            background: none; border: none; cursor: pointer; font-size: 18px; 
-            color: rgba(255,255,255,0.7); z-index: 3; transition: color 0.3s; padding: 4px; 
+            position: absolute; 
+            right: 18px; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 18px; 
+            color: #6b7280; 
+            z-index: 3; 
+            transition: color 0.3s; 
+            padding: 4px; 
         }
-        .toggle-password:hover { color: white; }
+        
+        .toggle-password:hover { 
+            color: #4a6cf7; 
+        }
 
         .form-options {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 20px; font-size: 12px; position: relative; z-index: 1;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            margin-bottom: 20px; 
+            font-size: 13px;
         }
-        .remember-me { display: flex; align-items: center; gap: 6px; cursor: pointer; color: white; }
-        .remember-me input[type="checkbox"] { width: 16px; height: 16px; accent-color: #667eea; cursor: pointer; }
-        .forgot-link { color: #fbc2eb; text-decoration: none; transition: all 0.3s; cursor: pointer; }
-        .forgot-link:hover { text-decoration: underline; color: white; }
+        
+        .remember-me { 
+            display: flex; 
+            align-items: center; 
+            gap: 6px; 
+            cursor: pointer; 
+            color: #6b7280;
+        }
+        
+        .remember-me input[type="checkbox"] { 
+            width: 16px; 
+            height: 16px; 
+            accent-color: #4a6cf7; 
+            cursor: pointer; 
+        }
+        
+        .forgot-link { 
+            color: #4a6cf7; 
+            text-decoration: none; 
+            transition: all 0.3s; 
+            cursor: pointer; 
+            font-weight: 600;
+        }
+        
+        .forgot-link:hover { 
+            text-decoration: underline; 
+        }
 
         .submit-btn { 
-            width: 100%; padding: 14px; 
-            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
-            color: #4c1d95; border: none; border-radius: 15px; 
-            font-size: 15px; font-weight: 800; letter-spacing: 1px; cursor: pointer; 
-            margin-top: 5px; position: relative; z-index: 1;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2), 0 6px 6px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.4);
-            transform: translateY(0); transition: all 0.3s ease;
+            width: 100%; 
+            padding: 14px; 
+            background: linear-gradient(135deg, #4a6cf7, #2563eb);
+            color: #fff; 
+            border: none; 
+            border-radius: 12px; 
+            font-size: 16px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35);
         }
+        
         .submit-btn:hover { 
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3), 0 10px 10px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.45);
         }
-        .submit-btn:active { transform: translateY(-1px); }
-        .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+        
+        .submit-btn:active { 
+            transform: translateY(0); 
+        }
+        
+        .submit-btn:disabled { 
+            opacity: 0.7; 
+            cursor: not-allowed; 
+        }
 
-        .form-panel { display: none; animation: fadeSlide 0.4s ease; position: relative; z-index: 1; }
-        .form-panel.active { display: block; }
-        @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .form-panel { 
+            display: none; 
+            animation: fadeSlide 0.4s ease; 
+        }
+        
+        .form-panel.active { 
+            display: block; 
+        }
+        
+        @keyframes fadeSlide { 
+            from { opacity: 0; transform: translateY(10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
 
-        .strength-bar-container { display: flex; gap: 4px; margin-top: 4px; margin-bottom: 2px; position: relative; z-index: 1; }
-        .strength-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; transition: background 0.3s ease; }
-        .strength-bar.weak { background: #ff6b6b; } 
-        .strength-bar.medium { background: #fcc419; } 
-        .strength-bar.strong { background: #51cf66; }
-        .strength-text { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.8); text-align: right; margin-bottom: 4px; position: relative; z-index: 1; }
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
 
-        .terms-wrapper { margin-bottom: 15px; font-size: 12px; text-align: left; position: relative; z-index: 1; }
-        .terms-wrapper label { display: flex; align-items: center; gap: 8px; cursor: pointer; color: white; }
-        .terms-wrapper input[type="checkbox"] { width: 16px; height: 16px; accent-color: #667eea; cursor: pointer; }
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #d1d5db;
+        }
+
+        .divider span {
+            padding: 0 16px;
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fff;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .switch-text {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .switch-text a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .switch-text a:hover {
+            text-decoration: underline;
+        }
+
+        .strength-bar-container { 
+            display: flex; 
+            gap: 4px; 
+            margin-top: -10px; 
+            margin-bottom: 12px; 
+        }
+        
+        .strength-bar { 
+            flex: 1; 
+            height: 3px; 
+            background: #e5e7eb; 
+            border-radius: 2px; 
+            transition: background 0.3s ease; 
+        }
+        
+        .strength-bar.weak { background: #ef4444; } 
+        .strength-bar.medium { background: #f59e0b; } 
+        .strength-bar.strong { background: #22c55e; }
+        
+        .strength-text { 
+            font-size: 12px; 
+            font-weight: 600; 
+            color: #9ca3af; 
+            text-align: left; 
+            margin-bottom: 8px; 
+        }
+
+        .terms-wrapper { 
+            margin-bottom: 15px; 
+            font-size: 13px; 
+            text-align: left; 
+        }
+        
+        .terms-wrapper label { 
+            display: flex; 
+            align-items: flex-start; 
+            gap: 8px; 
+            cursor: pointer; 
+            color: #6b7280; 
+            line-height: 1.4;
+        }
+        
+        .terms-wrapper input[type="checkbox"] { 
+            width: 16px; 
+            height: 16px; 
+            accent-color: #4a6cf7; 
+            cursor: pointer; 
+            margin-top: 2px;
+        }
+        
+        .terms-wrapper a {
+            color: #4a6cf7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .terms-wrapper a:hover {
+            text-decoration: underline;
+        }
 
         @media (max-width: 480px) { 
-            .scene { width: 92%; max-width: 380px; padding: 50px 25px 40px; }
+            .login-card { 
+                padding: 50px 25px 40px; 
+            }
         }
 
         /* ===== MAIN APP STYLES ===== */
@@ -292,6 +461,15 @@
         .btn-mini.pay { border-color: #667eea; color: white; background: rgba(102, 126, 234, 0.3); }
         .btn-mini.edit { border-color: #fcc419; color: white; background: rgba(252, 196, 25, 0.2); }
         .btn-mini.del { border-color: #ef473a; color: white; background: rgba(239, 71, 58, 0.2); margin-left: 4px; }
+      /* Tambahkan ini untuk tampilan tombol yang tidak aktif */
+        .btn-mini.disabled-btn {
+          opacity: 0.4;
+          cursor: not-allowed;
+          background: rgba(255, 255, 255, 0.05) !important;
+          border-color: rgba(255, 255, 255, 0.1) !important;
+          color: rgba(255, 255, 255, 0.3) !important;
+          pointer-events: none; /* Mencegah klik sama sekali */
+}
         
         /* ===== NAVIGASI DENGAN LINGKARAN TIMBUL (STYLE KE-3) ===== */
         .bottom-nav { 
@@ -398,8 +576,8 @@
       
         .account-header { text-align: center; padding: 30px 20px; background: rgba(255,255,255,0.1); border-radius: 16px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); }
         .avatar-container { position: relative; display: inline-block; margin-bottom: 16px; }
-        .avatar { width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; margin: 0 auto; object-fit: cover; border: 4px solid rgba(255,255,255,0.2); box-shadow: 0 4px 12px rgba(0,0,0,0.2); overflow: hidden; }
-        .avatar svg { width: 50px; height: 50px; }
+        .avatar-img { width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; margin: 0 auto; object-fit: cover; border: 4px solid rgba(255,255,255,0.2); box-shadow: 0 4px 12px rgba(0,0,0,0.2); overflow: hidden; }
+        .avatar-img svg { width: 50px; height: 50px; }
         .avatar-edit-btn { position: absolute; bottom: 0; right: 0; width: 32px; height: 32px; background: #667eea; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 3px solid rgba(255,255,255,0.2); }
         .avatar-edit-btn svg { width: 16px; height: 16px; fill: white; }
         .account-name { font-size: 20px; font-weight: 700; margin-bottom: 4px; } .account-email { font-size: 14px; color: rgba(255,255,255,0.8); }
@@ -510,75 +688,162 @@
 
 <!-- ===== HALAMAN LOGIN & REGISTER ===== -->
 <div id="loginPage" class="auth-container">
-    <div class="scene">
-        <div class="form-toggle">
-            <button class="toggle-btn active" id="btnLogin" onclick="switchForm('login')">LOGIN</button>
-            <button class="toggle-btn" id="btnRegister" onclick="switchForm('register')">REGISTER</button>
-        </div>
-        
-        <div class="form-panel active" id="loginPanel">
-            <div class="form-title">Selamat Datang</div>
-            <div class="form-subtitle">Masuk ke akun DompetKu Anda</div>
-            
-            <div class="input-group">
-                <label>Email</label>
-                <input type="email" id="loginEmail" placeholder="nama@email.com" autocomplete="off">
-            </div>
-            <div class="input-group">
-                <label>Kata Sandi</label>
-                <input type="password" id="loginPassword" placeholder="Masukkan kata sandi" autocomplete="off">
-                <button class="toggle-password" id="toggleLoginPwd" type="button">👁️</button>
-            </div>
-            
-            <div class="form-options">
-                <label class="remember-me">
-                    <input type="checkbox" id="rememberMe"> Ingat saya
-                </label>
-                <a onclick="handleForgotPassword()" class="forgot-link">Lupa Kata sandi?</a>
-            </div>
-            
-            <button class="submit-btn" id="loginBtn" onclick="handleLogin(event)">MASUK SEKARANG</button>
+    <div class="login-card">
+        <!-- Avatar -->
+        <div class="avatar">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
         </div>
 
+        <!-- FORM LOGIN -->
+        <div class="form-panel active" id="loginPanel">
+            <div class="form-title">Selamat Datang Kembali</div>
+            <div class="form-subtitle">Masuk ke akun Anda</div>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <input type="email" id="loginEmail" placeholder="Alamat Email" required autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                    <input type="password" id="loginPassword" placeholder="Kata Sandi" required autocomplete="off">
+                    <button class="toggle-password" id="toggleLoginPwd" type="button">👁️</button>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe"> Ingat saya
+                    </label>
+                    <a onclick="handleForgotPassword()" class="forgot-link">Lupa kata sandi?</a>
+                </div>
+
+                <button type="submit" class="submit-btn" id="loginBtn">Masuk</button>
+            </form>
+
+            <div class="divider">
+                <span>atau</span>
+            </div>
+
+            <div class="social-login">
+                <!-- Google -->
+                <div class="social-btn" title="Masuk dengan Google" onclick="socialLogin('google')">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                    </svg>
+                </div>
+
+                <!-- Facebook -->
+                <div class="social-btn" title="Masuk dengan Facebook" onclick="socialLogin('facebook')">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#1877F2"/>
+                    </svg>
+                </div>
+
+                <!-- GitHub -->
+                <div class="social-btn" title="Masuk dengan GitHub" onclick="socialLogin('github')">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="#1a1a2e"/>
+                    </svg>
+                </div>
+            </div>
+
+            <p class="switch-text">
+                Belum punya akun? <a onclick="showRegister()">Daftar Sekarang</a>
+            </p>
+        </div>
+
+        <!-- FORM REGISTER -->
         <div class="form-panel" id="registerPanel">
             <div class="form-title">Buat Akun Baru</div>
-            <div class="form-subtitle">Bergabunglah untuk mengatur keuangan</div>
-            
-            <div class="input-group">
-                <label>Nama Lengkap</label>
-                <input type="text" id="regName" placeholder="Nama Anda" autocomplete="off">
+            <div class="form-subtitle">Daftar untuk memulai</div>
+
+            <form onsubmit="handleRegister(event)">
+                <div class="input-group">
+                    <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                    </svg>
+                    <input type="text" id="regName" placeholder="Nama Lengkap" required autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <input type="email" id="regEmail" placeholder="Alamat Email" required autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                    <input type="password" id="regPassword" placeholder="Kata Sandi" required autocomplete="off" oninput="checkRegPasswordStrength(this.value)">
+                    <button class="toggle-password" id="toggleRegPwd" type="button">👁️</button>
+                </div>
+
+                <div class="strength-bar-container" id="strengthBars">
+                    <div class="strength-bar" id="bar1"></div>
+                    <div class="strength-bar" id="bar2"></div>
+                    <div class="strength-bar" id="bar3"></div>
+                    <div class="strength-bar" id="bar4"></div>
+                </div>
+                <div class="strength-text" id="strengthText"></div>
+
+                <div class="input-group">
+                    <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                    <input type="password" id="regConfirmPassword" placeholder="Konfirmasi Kata Sandi" required autocomplete="off">
+                    <button class="toggle-password" id="toggleRegConfirmPwd" type="button">👁️</button>
+                </div>
+
+                <div class="terms-wrapper">
+                    <label>
+                        <input type="checkbox" id="agreeTerms" required> 
+                        Saya menyetujui
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn" id="registerBtn">Daftar</button>
+            </form>
+
+            <div class="divider">
+                <span>atau</span>
             </div>
-            <div class="input-group">
-                <label>Email</label>
-                <input type="email" id="regEmail" placeholder="nama@email.com" autocomplete="off">
+
+            <div class="social-login">
+                <div class="social-btn" title="Daftar dengan Google" onclick="socialLogin('google')">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                    </svg>
+                </div>
+                <div class="social-btn" title="Daftar dengan Facebook" onclick="socialLogin('facebook')">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#1877F2"/>
+                    </svg>
+                </div>
+                <div class="social-btn" title="Daftar dengan GitHub" onclick="socialLogin('github')">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="#1a1a2e"/>
+                    </svg>
+                </div>
             </div>
-            <div class="input-group">
-                <label>Kata Sandi</label>
-                <input type="password" id="regPassword" placeholder="Minimal 6 karakter" autocomplete="off" oninput="checkRegPasswordStrength(this.value)">
-                <button class="toggle-password" id="toggleRegPwd" type="button">👁️</button>
-            </div>
-            
-            <div class="strength-bar-container" id="strengthBars">
-                <div class="strength-bar" id="bar1"></div>
-                <div class="strength-bar" id="bar2"></div>
-                <div class="strength-bar" id="bar3"></div>
-                <div class="strength-bar" id="bar4"></div>
-            </div>
-            <div class="strength-text" id="strengthText"></div>
-            
-            <div class="input-group">
-                <label>Konfirmasi Kata Sandi</label>
-                <input type="password" id="regConfirmPassword" placeholder="Ulangi kata sandi" autocomplete="off">
-                <button class="toggle-password" id="toggleRegConfirmPwd" type="button">👁️</button>
-            </div>
-            
-            <div class="terms-wrapper">
-                <label>
-                    <input type="checkbox" id="agreeTerms"> Saya menyetujui Syarat & Ketentuan
-                </label>
-            </div>
-            
-            <button class="submit-btn" id="registerBtn" onclick="handleRegister(event)">DAFTAR AKUN</button>
+
+            <p class="switch-text">
+                Sudah punya akun? <a onclick="showLogin()">Masuk di Sini</a>
+            </p>
         </div>
     </div>
 </div>
@@ -690,13 +955,13 @@
 
         <div class="list-header">Rekapan Detail</div>
         <div id="tabunganList"></div>
-        <div class="list-header">Rekapan Detail</div><div id="tabunganList"></div>
+        
     </div>
     <div id="page-account" class="page">
         <div class="account-header">
             <div class="avatar-container">
-                <img id="accountAvatar" class="avatar" src="" alt="Foto Profil" style="display:none;">
-                <div id="accountAvatarFallback" class="avatar"><svg viewBox="0 0 24 24" fill="white"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                <img id="accountAvatar" class="avatar-img" src="" alt="Foto Profil" style="display:none;">
+                <div id="accountAvatarFallback" class="avatar-img"><svg viewBox="0 0 24 24" fill="white"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
                 <div class="avatar-edit-btn" onclick="openEditProfile()"></div>
             </div>
             <div class="account-name" id="accountName">Pengguna DompetKu</div>
@@ -838,7 +1103,7 @@
 
     const formatRupiah = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num || 0);
     const pageTitles = { home: { title: 'DompetKu', subtitle: 'Ringkasan keuangan Anda' }, input: { title: 'Input Data', subtitle: 'Tambah tabungan atau pinjaman' }, debt: { title: 'Daftar Hutang', subtitle: 'Kelola semua pinjaman aktif' }, history: { title: 'Riwayat Hutang', subtitle: 'Catatan pembayaran cicilan' }, tabungan: { title: 'Rekapan Tabungan', subtitle: 'Riwayat tabungan' }, account: { title: 'Akun Saya', subtitle: 'Pengaturan profil' }, settings: { title: 'Pengaturan', subtitle: 'Kelola preferensi' } };
-    const svgIcons = { user: '👤', lock: '🔒', trash: '🗑️', edit: '✏️', money: '💰', logout: '🚪', warning: '⚠️' };
+    const svgIcons = { user: '👤', lock: '🔒', trash: '️', edit: '✏️', money: '💰', logout: '', warning: '⚠️' };
 
     function isNotificationSupported() {
         return "Notification" in window && Notification.permission !== "denied";
@@ -863,7 +1128,7 @@
             } else if (permission === "denied") {
                 showToast("🚫 Izin notifikasi ditolak. Buka pengaturan browser untuk mengubahnya.", "warning");
             } else {
-                showToast("⚠️ Izin notifikasi diabaikan.", "warning");
+                showToast("️ Izin notifikasi diabaikan.", "warning");
             }
         }).catch(err => {
             showToast("❌ Gagal: " + err.message, "error");
@@ -990,23 +1255,26 @@
         catch (error) { showToast('Gagal menyimpan: ' + error.message, 'error'); }
     }
 
-    function switchForm(form) {
-        const loginPanel = document.getElementById('loginPanel'), registerPanel = document.getElementById('registerPanel');
-        const btnLogin = document.getElementById('btnLogin'), btnRegister = document.getElementById('btnRegister');
-        document.getElementById('loginPassword').type = 'password'; 
-        document.getElementById('regPassword').type = 'password'; 
+    function showLogin() {
+        document.getElementById('loginPanel').classList.add('active');
+        document.getElementById('registerPanel').classList.remove('active');
+        document.getElementById('loginPassword').type = 'password';
+        document.getElementById('regPassword').type = 'password';
         document.getElementById('regConfirmPassword').type = 'password';
-        document.getElementById('toggleLoginPwd').textContent = '👁️'; 
-        document.getElementById('toggleRegPwd').textContent = '👁️'; 
+        document.getElementById('toggleLoginPwd').textContent = '👁️';
+        document.getElementById('toggleRegPwd').textContent = '👁️';
         document.getElementById('toggleRegConfirmPwd').textContent = '👁️';
+    }
 
-        if (form === 'login') {
-            loginPanel.classList.add('active'); registerPanel.classList.remove('active'); 
-            btnLogin.classList.add('active'); btnRegister.classList.remove('active'); 
-        } else {
-            registerPanel.classList.add('active'); loginPanel.classList.remove('active'); 
-            btnRegister.classList.add('active'); btnLogin.classList.remove('active'); 
-        }
+    function showRegister() {
+        document.getElementById('registerPanel').classList.add('active');
+        document.getElementById('loginPanel').classList.remove('active');
+        document.getElementById('loginPassword').type = 'password';
+        document.getElementById('regPassword').type = 'password';
+        document.getElementById('regConfirmPassword').type = 'password';
+        document.getElementById('toggleLoginPwd').textContent = '️';
+        document.getElementById('toggleRegPwd').textContent = '👁️';
+        document.getElementById('toggleRegConfirmPwd').textContent = '👁️';
     }
 
     function checkRegPasswordStrength(password) { 
@@ -1016,9 +1284,9 @@
         if (password.length >= 6) strength++; if (/[A-Z]/.test(password)) strength++; if (/[0-9]/.test(password)) strength++; if (/[^A-Za-z0-9]/.test(password)) strength++; 
         bars.forEach(b => b.className = 'strength-bar');
         if (password.length === 0) { strengthText.innerText = ''; } 
-        else if (strength <= 1) { bars[0].classList.add('weak'); strengthText.innerText = 'Terlalu pendek!'; strengthText.style.color = '#ff6b6b'; } 
-        else if (strength <= 2) { bars[0].classList.add('medium'); bars[1].classList.add('medium'); strengthText.innerText = 'Kata sandi lemah'; strengthText.style.color = '#fcc419'; } 
-        else { bars.forEach(b => b.classList.add('strong')); strengthText.innerText = 'Kata sandi kuat'; strengthText.style.color = '#51cf66'; } 
+        else if (strength <= 1) { bars[0].classList.add('weak'); strengthText.innerText = 'Terlalu pendek!'; strengthText.style.color = '#ef4444'; } 
+        else if (strength <= 2) { bars[0].classList.add('medium'); bars[1].classList.add('medium'); strengthText.innerText = 'Kata sandi lemah'; strengthText.style.color = '#f59e0b'; } 
+        else { bars.forEach(b => b.classList.add('strong')); strengthText.innerText = 'Kata sandi kuat'; strengthText.style.color = '#22c55e'; } 
     }
     
     async function handleLogin(e) { 
@@ -1035,7 +1303,7 @@
             if (error.code === 'auth/user-not-found') message = 'Akun tidak ditemukan!'; 
             if (error.code === 'auth/wrong-password') message = 'Kata sandi salah!'; 
             showToast(message, 'error');
-        } finally { btn.disabled = false; btn.innerText = 'MASUK SEKARANG'; } 
+        } finally { btn.disabled = false; btn.innerText = 'Masuk'; } 
     }
     
     async function handleRegister(e) { 
@@ -1055,7 +1323,11 @@
             let message = 'Pendaftaran gagal!'; 
             if (error.code === 'auth/email-already-in-use') message = 'Email sudah digunakan!'; 
             showToast(message, 'error');
-        } finally { btn.disabled = false; btn.innerText = 'DAFTAR AKUN'; } 
+        } finally { btn.disabled = false; btn.innerText = 'Daftar'; } 
+    }
+    
+    function socialLogin(provider) {
+        showToast(`Login dengan ${provider} akan segera hadir!`, 'warning');
     }
     
     function handleForgotPassword() {
@@ -1126,7 +1398,7 @@
     
     function openEditProfile() { 
         tempPhotoData = userData.photo; 
-        showModal({ icon: 'user', iconType: 'info', title: 'Edit Profil', customHTML: `<div style="text-align:center; margin-bottom:20px;"><img id="photoPreview" src="${tempPhotoData || ''}" style="${tempPhotoData ? 'display:block' : 'display:none'}" alt="Preview" class="avatar" style="margin:0 auto 10px auto;"><button class="btn-mini" onclick="triggerPhotoUpload()">📷 Ganti Foto</button><div style="font-size:12px; color:var(--text-muted); margin-top:8px;">Maksimal 500KB</div></div><div class="form-group"><label>Nama Lengkap</label><input type="text" id="editName" class="main-input" value="${userData.name}"></div>`, buttons: [{ text: 'Batal', class: 'secondary' }, { text: 'Simpan', class: 'primary', action: async () => { 
+        showModal({ icon: 'user', iconType: 'info', title: 'Edit Profil', customHTML: `<div style="text-align:center; margin-bottom:20px;"><img id="photoPreview" src="${tempPhotoData || ''}" style="${tempPhotoData ? 'display:block' : 'display:none'}" alt="Preview" class="avatar-img" style="margin:0 auto 10px auto;"><button class="btn-mini" onclick="triggerPhotoUpload()">📷 Ganti Foto</button><div style="font-size:12px; color:var(--text-muted); margin-top:8px;">Maksimal 500KB</div></div><div class="form-group"><label>Nama Lengkap</label><input type="text" id="editName" class="main-input" value="${userData.name}"></div>`, buttons: [{ text: 'Batal', class: 'secondary' }, { text: 'Simpan', class: 'primary', action: async () => { 
             const newName = document.getElementById('editName').value.trim(); if (!newName) { showToast('Nama harus diisi!', 'error'); return false; } 
             try { 
                 await currentUser.updateProfile({ displayName: newName }); 
@@ -1267,7 +1539,7 @@
             startDate: startDateStr, 
             installments, 
             createdBy: currentUser.uid, 
-            createdAt: Date.now() // <-- INI YANG DITAMBAHKAN
+            createdAt: Date.now()
         });
         
         await saveData();
@@ -1354,17 +1626,24 @@
     }
     
     let html = '';
-    allLoans.forEach(loan => {
-        let itemsHtml = '';
-        loan.installments.forEach(inst => {
-            const dateStr = new Date(inst.dueDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-            let actions = '';
-            if (!inst.isPaid) {
-                actions += `<button class="btn-mini edit" onclick="editInstallmentAmount('${loan.id}', '${inst.id}')">Isi</button>`;
-                actions += `<button class="btn-mini pay" onclick="payInstallment('${loan.id}', '${inst.id}')">Bayar</button>`;
-            } else {
-                actions += `<span class="badge badge-paid">Lunas</span>`;
-            }
+        allLoans.forEach(loan => {
+            let itemsHtml = '';
+            loan.installments.forEach(inst => {
+                const dateStr = new Date(inst.dueDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+                let actions = '';
+                
+                if (!inst.isPaid) {
+                    actions += `<button class="btn-mini edit" onclick="editInstallmentAmount('${loan.id}', '${inst.id}')">Isi</button>`;
+                    
+                    // LOGIKA BARU: Cek apakah nominal sudah diisi (> 0)
+                    const isAmountFilled = inst.amount > 0;
+                    const payClass = isAmountFilled ? 'btn-mini pay' : 'btn-mini pay disabled-btn';
+                    const payAction = isAmountFilled ? `onclick="payInstallment('${loan.id}', '${inst.id}')"` : 'disabled title="Isi nominal terlebih dahulu"';
+                    
+                    actions += `<button class="${payClass}" ${payAction}>Bayar</button>`;
+                } else {
+                    actions += `<span class="badge badge-paid">Lunas</span>`;
+                }
             itemsHtml += `<div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px dashed rgba(255,255,255,0.1);">
                 <div>
                     <div style="font-weight:600; font-size:14px;">Cicilan ${inst.monthIndex}/${inst.totalMonths}</div>
@@ -1394,7 +1673,7 @@
     document.getElementById('pageSubtitle').innerText = 'Detail cicilan ' + personName;
   }
   
-  function renderHome() {
+ function renderHome() {
     const totalSavingsEl = document.getElementById('dashTotalSavings'), 
           totalDebtEl = document.getElementById('dashTotalDebt'), 
           remainingDebtEl = document.getElementById('dashRemainingDebt'), 
@@ -1507,8 +1786,20 @@
             loan.installments.forEach(inst => { 
                 const dateStr = new Date(inst.dueDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); 
                 let actions = ''; 
-                if (!inst.isPaid) { actions += `<button class="btn-mini edit" onclick="editInstallmentAmount('${loan.id}', '${inst.id}')">Isi</button>`; actions += `<button class="btn-mini pay" onclick="payInstallment('${loan.id}', '${inst.id}')">Bayar</button>`; } 
-                else { actions += `<span class="badge badge-paid">Lunas</span>`; } 
+                
+                if (!inst.isPaid) { 
+                    actions += `<button class="btn-mini edit" onclick="editInstallmentAmount('${loan.id}', '${inst.id}')">Isi</button>`; 
+                    
+                    // LOGIKA BARU: Cek apakah nominal sudah diisi (> 0)
+                    const isAmountFilled = inst.amount > 0;
+                    const payClass = isAmountFilled ? 'btn-mini pay' : 'btn-mini pay disabled-btn';
+                    const payAction = isAmountFilled ? `onclick="payInstallment('${loan.id}', '${inst.id}')"` : 'disabled title="Isi nominal terlebih dahulu"';
+                    
+                    actions += `<button class="${payClass}" ${payAction}>Bayar</button>`; 
+                } else { 
+                    actions += `<span class="badge badge-paid">Lunas</span>`; 
+                } 
+                
                 itemsHtml += `<div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px dashed var(--border);"><div><div style="font-weight:600; font-size:14px;">Cicilan ${inst.monthIndex}/${inst.totalMonths}</div><div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${inst.amount > 0 ? formatRupiah(inst.amount) : '<span style="color:#aaa">Belum diisi</span>'}</div><div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Jatuh tempo: ${dateStr}</div></div><div style="text-align:right">${actions}</div></div>`; 
             }); 
             const totalLoanDisplay = loan.totalAmount ? ` | Total: ${formatRupiah(loan.totalAmount)}` : ''; 
@@ -1580,16 +1871,16 @@
                 regulerMap[s.person] += s.amount;
             } else if (s.type === 'berjangka' && s.installments) {
                 let personTotal = 0;
+                // PERBAIKAN: Logika perhitungan total berjangka
                 s.installments.forEach(inst => {
-                    if (inst.isPaid) { // Hanya hitung yang sudah ditabung
-                        totalBerjangka += (inst.amount || 0);
-                        personTotal += (inst.amount || 0);
-                    }
+                    personTotal += (inst.amount || 0);
                 });
+                
                 if (personTotal > 0) {
                     if (!berjangkaMap[s.person]) berjangkaMap[s.person] = 0;
                     berjangkaMap[s.person] += personTotal;
                 }
+                totalBerjangka += personTotal;
             }
         });
 
@@ -1638,16 +1929,25 @@
                 
                 if (isTerm && s.installments) {
                     s.installments.forEach(inst => {
-                        const dateToShow = inst.paidDate ? inst.paidDate : inst.d2ueDate;
+                        const dateToShow = inst.paidDate ? inst.paidDate : inst.dueDate;
                         const dateLabel = inst.paidDate ? 'Tanggal menabung' : 'Jatuh tempo';
                         const dateStr = new Date(dateToShow).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
                         let actions = '';
+                        
+                        // Cek apakah sudah lunas
                         if (!inst.isPaid) { 
                             actions += `<button class="btn-mini edit" onclick="editTermAmount('${s.id}', '${inst.id}')">Isi</button>`; 
-                            actions += `<button class="btn-mini pay" onclick="payTerm('${s.id}', '${inst.id}')">Tabung</button>`; 
+                            
+                            // LOGIKA BARU: Cek apakah nominal sudah diisi (> 0)
+                            const isAmountFilled = inst.amount > 0;
+                            const payClass = isAmountFilled ? 'btn-mini pay' : 'btn-mini pay disabled-btn';
+                            const payAction = isAmountFilled ? `onclick="payTerm('${s.id}', '${inst.id}')"` : 'disabled title="Isi nominal terlebih dahulu"';
+                            
+                            actions += `<button class="${payClass}" ${payAction}>Tabung</button>`; 
                         } else { 
                             actions += `<span class="badge badge-paid">Lunas</span>`; 
                         }
+                        
                         detailsHtml += `<div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px dashed rgba(255,255,255,0.1);"><div><div style="font-weight:600; font-size:14px;">Bulan ${inst.monthIndex}/${inst.totalMonths}</div><div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${inst.amount > 0 ? formatRupiah(inst.amount) : '<span style="color:#aaa">Belum diisi</span>'}</div><div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${dateLabel}: ${dateStr}</div></div><div style="text-align:right">${actions}</div></div>`;
                     });
                 } else { 
@@ -1666,7 +1966,7 @@
         
         document.getElementById('tabTotalReguler').innerText = formatRupiah(totalReguler);
         document.getElementById('tabTotalBerjangka').innerText = formatRupiah(totalBerjangka);
-    }
+  }
     
     function editTermAmount(termId, instId) {
         const term = userData.savings.find(s => s.id === termId); if(!term || !term.installments) return;
