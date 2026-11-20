@@ -1017,6 +1017,23 @@
         }
     }
 
+ 
+async function saveData() {
+    if (!currentUser) return;
+    try {
+        await database.ref('users/' + currentUser.uid).update({
+            name: userData.name,
+            photo: userData.photo || null,
+            loans: userData.loans || [],
+            savings: userData.savings || [],
+            lastUpdated: Date.now()
+        });
+    } catch (error) {
+        console.error("Gagal menyimpan data:", error);
+        showToast("Gagal menyimpan data ke server!", "error");
+    }
+}
+  
     function openNotificationModal() {
         checkNotifications();
         const modal = document.getElementById('notifModalOverlay'), list = document.getElementById('notifList'), notifs = window.currentNotifications;
