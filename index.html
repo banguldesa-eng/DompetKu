@@ -1889,7 +1889,8 @@ async function saveData() {
                         detailsHtml += `<div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px dashed rgba(255,255,255,0.1);"><div><div style="font-weight:600; font-size:14px;">Bulan ${inst.monthIndex}/${inst.totalMonths}</div><div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${inst.amount > 0 ? formatRupiah(inst.amount) : '<span style="color:#aaa">Belum diisi</span>'}</div><div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${dateLabel}: ${dateStr}</div></div><div style="text-align:right">${actions}</div></div>`;
                     });
                 } else { 
-                    detailsHtml = `<div style="font-size:12px; color:var(--text-muted); margin-top:4px;">${s.note} • ${s.date}</div>`; 
+                        detailsHtml = `<div style="font-size:12px; color:var(--text-muted); margin-top:4px;">${s.note} • ${s.date}</div>
+                       <div style="font-size:15px; font-weight:700; color:#caffbf; margin-top:6px;">${formatRupiah(s.amount)}</div>`; 
                 }
                 
                 let deleteButton = `<button class="btn-mini del" onclick="delSavingById('${s.id}')" style="margin:0">Hapus</button>`;
